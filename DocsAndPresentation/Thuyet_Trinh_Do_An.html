@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Thuyết Trình Đồ Án - Nhận Diện Biển Số Xe</title>
+    <style>
+        body {
+            font-family: 'Times New Roman', serif;
+            font-size: 13pt;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+            color: #1a5276;
+            font-size: 24pt;
+            border-bottom: 3px double #1a5276;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #2874a6;
+            font-size: 16pt;
+            margin-top: 30px;
+            border-left: 4px solid #2874a6;
+            padding-left: 10px;
+        }
+        h3 {
+            color: #1a5276;
+            font-size: 14pt;
+            margin-top: 20px;
+        }
+        .module-box {
+            background: #eaf2f8;
+            border: 2px solid #2874a6;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .module-title {
+            background: #2874a6;
+            color: white;
+            padding: 10px 20px;
+            margin: -20px -20px 15px -20px;
+            border-radius: 8px 8px 0 0;
+            font-weight: bold;
+            font-size: 14pt;
+        }
+        .step-box {
+            background: #fef9e7;
+            border-left: 4px solid #f39c12;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        .example-box {
+            background: #e8f8f5;
+            border: 1px solid #1abc9c;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        .highlight {
+            background: #fcf3cf;
+            padding: 2px 5px;
+            border-radius: 3px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        th, td {
+            border: 1px solid #bdc3c7;
+            padding: 10px;
+            text-align: left;
+        }
+        th {
+            background: #2874a6;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background: #f2f3f4;
+        }
+        .flow-diagram {
+            text-align: center;
+            font-size: 14pt;
+            padding: 20px;
+            background: #fdfefe;
+            border: 2px dashed #2874a6;
+            margin: 20px 0;
+        }
+        .arrow {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+        ul {
+            margin-left: 20px;
+        }
+        li {
+            margin: 8px 0;
+        }
+        .page-break {
+            page-break-after: always;
+        }
+        .toc {
+            background: #f8f9fa;
+            padding: 20px;
+            border: 1px solid #dee2e6;
+            margin: 20px 0;
+        }
+        .toc-title {
+            font-weight: bold;
+            font-size: 14pt;
+            margin-bottom: 10px;
+        }
+        .analogy {
+            background: #fdebd0;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 15px 0;
+            font-style: italic;
+        }
+        .analogy::before {
+            content: "💡 Ví dụ dễ hiểu: ";
+            font-weight: bold;
+            font-style: normal;
+        }
+    </style>
+</head>
+<body>
+
+<h1>🚗 ĐỒ ÁN XỬ LÝ ẢNH<br>NHẬN DIỆN BIỂN SỐ XE TỰ ĐỘNG</h1>
+
+<p style="text-align: center; font-size: 12pt; color: #666;">
+    <strong>Môn học:</strong> Xử lý ảnh<br>
+    <strong>Trường:</strong> Học viện Công nghệ Bưu chính Viễn thông (PTIT)<br>
+    <strong>Học kỳ:</strong> HK5
+</p>
+
+<div class="toc">
+    <div class="toc-title">📋 MỤC LỤC</div>
+    <p><strong>PHẦN 1:</strong> Giới thiệu tổng quan</p>
+    <p><strong>PHẦN 2:</strong> MODULE 1 - Huấn luyện dữ liệu (Training)</p>
+    <p><strong>PHẦN 3:</strong> MODULE 2 - Nhận diện biển số xe</p>
+    <p><strong>PHẦN 4:</strong> Demo và kết quả</p>
+    <p><strong>PHẦN 5:</strong> Kết luận và hướng phát triển</p>
+</div>
+
+<div class="page-break"></div>
+
+<!-- ==================== PHẦN 1 ==================== -->
+<h2>PHẦN 1: GIỚI THIỆU TỔNG QUAN</h2>
+
+<h3>1.1. Đặt vấn đề</h3>
+<p>Trong cuộc sống hàng ngày, chúng ta thường thấy các hệ thống tự động như:</p>
+<ul>
+    <li>🅿️ <strong>Bãi đỗ xe thông minh:</strong> Xe vào, máy tự động đọc biển số, mở barrier</li>
+    <li>🛣️ <strong>Trạm thu phí:</strong> Xe đi qua, hệ thống tự nhận diện và trừ tiền</li>
+    <li>🚔 <strong>Camera giao thông:</strong> Phát hiện xe vi phạm tốc độ</li>
+</ul>
+
+<div class="analogy">
+Hãy tưởng tượng bạn là một nhân viên bãi xe. Mỗi khi có xe vào, bạn phải nhìn biển số và ghi lại. 
+Đồ án này tạo ra một "nhân viên ảo" - máy tính sẽ làm việc đó thay bạn, nhanh hơn và không mệt mỏi!
+</div>
+
+<h3>1.2. Mục tiêu đồ án</h3>
+<p>Xây dựng chương trình máy tính có khả năng:</p>
+<ol>
+    <li>Nhận vào một <strong>bức ảnh</strong> có xe</li>
+    <li>Tự động <strong>tìm ra vùng biển số</strong></li>
+    <li><strong>Đọc các chữ và số</strong> trên biển</li>
+    <li>Hiển thị <strong>kết quả</strong> là chuỗi ký tự (VD: "29A-12345")</li>
+</ol>
+
+<h3>1.3. Công nghệ sử dụng</h3>
+<table>
+    <tr>
+        <th>Công nghệ</th>
+        <th>Vai trò</th>
+        <th>Giải thích đơn giản</th>
+    </tr>
+    <tr>
+        <td><strong>Python</strong></td>
+        <td>Ngôn ngữ lập trình</td>
+        <td>Như ngôn ngữ để viết "kịch bản" cho máy tính làm theo</td>
+    </tr>
+    <tr>
+        <td><strong>OpenCV</strong></td>
+        <td>Thư viện xử lý ảnh</td>
+        <td>Bộ công cụ giúp máy tính "nhìn" và hiểu hình ảnh</td>
+    </tr>
+    <tr>
+        <td><strong>KNN</strong></td>
+        <td>Thuật toán nhận diện</td>
+        <td>Phương pháp để máy tính "nhớ" và "nhận ra" các chữ cái</td>
+    </tr>
+</table>
+
+<h3>1.4. Sơ đồ tổng quan hệ thống</h3>
+<div class="flow-diagram">
+    <strong>🖼️ Ảnh xe</strong> 
+    <span class="arrow">→</span> 
+    <strong>🔍 Xử lý ảnh</strong> 
+    <span class="arrow">→</span> 
+    <strong>📍 Tìm biển số</strong> 
+    <span class="arrow">→</span> 
+    <strong>🔤 Đọc ký tự</strong> 
+    <span class="arrow">→</span> 
+    <strong>📝 Kết quả</strong>
+</div>
+
+<div class="page-break"></div>
+
+<!-- ==================== PHẦN 2 ==================== -->
+<h2>PHẦN 2: MODULE 1 - HUẤN LUYỆN DỮ LIỆU (TRAINING)</h2>
+
+<div class="module-box">
+    <div class="module-title">🎓 MODULE TRAINING - "DẠY" MÁY TÍNH NHẬN BIẾT CHỮ CÁI</div>
+    
+    <h3>2.1. Tại sao cần "dạy" máy tính?</h3>
+    
+    <div class="analogy">
+        Khi bạn còn nhỏ, bố mẹ chỉ cho bạn: "Đây là chữ A", "Đây là số 1"... 
+        Sau nhiều lần nhìn thấy, bạn tự nhận ra được các chữ cái.
+        <br><br>
+        Máy tính cũng vậy! Chúng ta phải "chỉ" cho nó xem nhiều mẫu chữ cái, 
+        để sau này khi gặp chữ mới, nó có thể nhận ra.
+    </div>
+    
+    <h3>2.2. Quy trình Training</h3>
+    
+    <div class="step-box">
+        <strong>Bước 1: Chuẩn bị ảnh mẫu</strong>
+        <p>Tạo một bức ảnh chứa tất cả các chữ cái và số cần nhận diện:</p>
+        <p style="text-align: center; font-family: monospace; font-size: 16pt; letter-spacing: 5px;">
+            A B C D E F G H K L M N P Q R S T U V X Y Z<br>
+            0 1 2 3 4 5 6 7 8 9
+        </p>
+        <p><em>* Không có các chữ I, J, O, W vì biển số Việt Nam không dùng (dễ nhầm với số 1, 0)</em></p>
+    </div>
+    
+    <div class="step-box">
+        <strong>Bước 2: Máy tính "cắt" từng chữ</strong>
+        <p>Chương trình sẽ tự động:</p>
+        <ul>
+            <li>Tìm từng chữ cái trong ảnh</li>
+            <li>Cắt riêng từng chữ thành ảnh nhỏ kích thước <strong>20 x 30 pixel</strong></li>
+        </ul>
+        <p style="text-align: center;">
+            <span style="border: 1px solid #333; padding: 5px 10px; margin: 5px; display: inline-block;">A</span>
+            <span style="border: 1px solid #333; padding: 5px 10px; margin: 5px; display: inline-block;">B</span>
+            <span style="border: 1px solid #333; padding: 5px 10px; margin: 5px; display: inline-block;">C</span>
+            ...
+        </p>
+    </div>
+    
+    <div class="step-box">
+        <strong>Bước 3: Chuyển ảnh thành số</strong>
+        <p>Máy tính không hiểu hình ảnh như con người. Nó chỉ hiểu <strong>số</strong>.</p>
+        
+        <div class="analogy">
+            Mỗi điểm ảnh (pixel) có độ sáng từ 0 (đen) đến 255 (trắng).
+            Ảnh 20x30 = 600 điểm ảnh = 600 con số.
+            <br><br>
+            Ví dụ chữ "A" có thể được biểu diễn: [0, 0, 255, 255, 0, 0, 128, 200, ...]
+        </p>
+        </div>
+    </div>
+    
+    <div class="step-box">
+        <strong>Bước 4: Lưu vào "bộ nhớ"</strong>
+        <p>Chương trình tạo 2 file:</p>
+        <table>
+            <tr>
+                <th>File</th>
+                <th>Nội dung</th>
+                <th>Ví dụ</th>
+            </tr>
+            <tr>
+                <td><code>classifications.txt</code></td>
+                <td>Danh sách "tên" các chữ (mã ASCII)</td>
+                <td>65 (=A), 66 (=B), 48 (=0)...</td>
+            </tr>
+            <tr>
+                <td><code>flattened_images.txt</code></td>
+                <td>Danh sách "hình dạng" các chữ (600 số mỗi chữ)</td>
+                <td>[0, 0, 255, 128, ...]</td>
+            </tr>
+        </table>
+    </div>
+    
+    <h3>2.3. Thuật toán KNN (K-Nearest Neighbors)</h3>
+    
+    <div class="analogy">
+        <strong>KNN giống như trò chơi "Đoán người quen":</strong><br><br>
+        Bạn thấy một người lạ mặt. Bạn nhìn xem người đó giống ai nhất trong số những người bạn đã biết.
+        Nếu người đó giống "anh A" nhất → bạn đoán đó là họ hàng của anh A.
+        <br><br>
+        <strong>KNN cũng vậy:</strong> Khi gặp một chữ cái mới, nó so sánh với tất cả các mẫu đã học, 
+        tìm mẫu <strong>giống nhất</strong> → kết luận đó là chữ gì.
+    </div>
+    
+    <p><strong>K = 1</strong> nghĩa là: Chỉ cần tìm <strong>1 mẫu giống nhất</strong> là đủ kết luận.</p>
+    
+    <h3>2.4. Các file trong Module Training</h3>
+    <table>
+        <tr>
+            <th>File</th>
+            <th>Chức năng</th>
+        </tr>
+        <tr>
+            <td><code>GenerateTrainingData.py</code></td>
+            <td>Chương trình tạo dữ liệu training từ ảnh mẫu</td>
+        </tr>
+        <tr>
+            <td><code>training_chars.png</code></td>
+            <td>Ảnh chứa các chữ cái/số mẫu</td>
+        </tr>
+        <tr>
+            <td><code>classifications.txt</code></td>
+            <td>File lưu "tên" các chữ đã học</td>
+        </tr>
+        <tr>
+            <td><code>flattened_images.txt</code></td>
+            <td>File lưu "hình dạng" các chữ đã học</td>
+        </tr>
+    </table>
+</div>
+
+<div class="page-break"></div>
+
+<!-- ==================== PHẦN 3 ==================== -->
+<h2>PHẦN 3: MODULE 2 - NHẬN DIỆN BIỂN SỐ XE</h2>
+
+<div class="module-box">
+    <div class="module-title">🔍 MODULE NHẬN DIỆN - TÌM VÀ ĐỌC BIỂN SỐ</div>
+    
+    <h3>3.1. Tổng quan quy trình</h3>
+    
+    <div class="flow-diagram">
+        <table style="border: none; width: 100%;">
+            <tr>
+                <td style="border: none; text-align: center; width: 20%;">
+                    <div style="background: #3498db; color: white; padding: 10px; border-radius: 10px;">
+                        📷<br>Ảnh gốc
+                    </div>
+                </td>
+                <td style="border: none; text-align: center; width: 5%;"><span class="arrow">→</span></td>
+                <td style="border: none; text-align: center; width: 20%;">
+                    <div style="background: #9b59b6; color: white; padding: 10px; border-radius: 10px;">
+                        🎨<br>Tiền xử lý
+                    </div>
+                </td>
+                <td style="border: none; text-align: center; width: 5%;"><span class="arrow">→</span></td>
+                <td style="border: none; text-align: center; width: 20%;">
+                    <div style="background: #e67e22; color: white; padding: 10px; border-radius: 10px;">
+                        📍<br>Tìm biển số
+                    </div>
+                </td>
+                <td style="border: none; text-align: center; width: 5%;"><span class="arrow">→</span></td>
+                <td style="border: none; text-align: center; width: 20%;">
+                    <div style="background: #27ae60; color: white; padding: 10px; border-radius: 10px;">
+                        🔤<br>Đọc ký tự
+                    </div>
+                </td>
+            </tr>
+        </table>
+    </div>
+    
+    <h3>3.2. Bước 1: Tiền xử lý ảnh (Preprocessing)</h3>
+    
+    <div class="analogy">
+        Giống như khi bạn đọc sách trong phòng tối, bạn cần bật đèn và đeo kính cho rõ.
+        Máy tính cũng cần "làm sạch" ảnh trước khi đọc.
+    </div>
+    
+    <div class="step-box">
+        <strong>Các bước tiền xử lý:</strong>
+        <ol>
+            <li><strong>Chuyển sang ảnh xám (Grayscale):</strong>
+                <br>Bỏ màu sắc, chỉ giữ lại độ sáng tối → Giảm dữ liệu xử lý</li>
+            <li><strong>Tăng độ tương phản:</strong>
+                <br>Làm cho chữ đậm hơn, nền sáng hơn → Dễ phân biệt</li>
+            <li><strong>Làm mờ nhẹ (Blur):</strong>
+                <br>Loại bỏ nhiễu, vết bẩn nhỏ</li>
+            <li><strong>Ngưỡng hóa (Threshold):</strong>
+                <br>Chuyển thành ảnh đen trắng hoàn toàn → Chữ = đen, nền = trắng</li>
+        </ol>
+    </div>
+    
+    <div class="example-box">
+        <strong>📸 Minh họa:</strong><br>
+        Ảnh màu → Ảnh xám → Ảnh tăng contrast → Ảnh đen trắng
+    </div>
+    
+    <h3>3.3. Bước 2: Tìm vùng biển số (Plate Detection)</h3>
+    
+    <div class="analogy">
+        Khi bạn tìm biển số trong ảnh, bạn sẽ tìm một <strong>vùng chữ nhật</strong> có <strong>nhiều ký tự</strong> 
+        xếp <strong>thẳng hàng</strong>. Máy tính cũng làm tương tự!
+    </div>
+    
+    <div class="step-box">
+        <strong>Quy trình tìm biển số:</strong>
+        <ol>
+            <li><strong>Tìm tất cả các "đốm" trong ảnh (Contours):</strong>
+                <br>Mỗi đốm có thể là chữ, có thể là vật khác</li>
+            <li><strong>Lọc các đốm có thể là chữ:</strong>
+                <ul>
+                    <li>Không quá to, không quá nhỏ</li>
+                    <li>Chiều cao > chiều rộng (chữ thường đứng)</li>
+                    <li>Tỷ lệ hợp lý (không quá dẹt, không quá gầy)</li>
+                </ul>
+            </li>
+            <li><strong>Nhóm các chữ gần nhau:</strong>
+                <ul>
+                    <li>Kích thước tương đồng</li>
+                    <li>Nằm trên cùng một hàng</li>
+                    <li>Khoảng cách đều nhau</li>
+                </ul>
+            </li>
+            <li><strong>Cắt vùng chứa nhóm chữ → Đó là biển số!</strong></li>
+        </ol>
+    </div>
+    
+    <h3>3.4. Bước 3: Nhận diện ký tự (Character Recognition)</h3>
+    
+    <div class="step-box">
+        <strong>Với mỗi chữ tìm được trên biển số:</strong>
+        <ol>
+            <li><strong>Cắt riêng</strong> từng chữ</li>
+            <li><strong>Resize</strong> về kích thước 20x30 (giống lúc training)</li>
+            <li><strong>Chuyển thành 600 số</strong></li>
+            <li><strong>So sánh với dữ liệu đã học</strong> bằng KNN</li>
+            <li><strong>Tìm mẫu giống nhất</strong> → Kết luận đó là chữ gì</li>
+        </ol>
+    </div>
+    
+    <div class="example-box">
+        <strong>Ví dụ:</strong><br>
+        Chữ trên biển số [???] → So sánh với mẫu → Giống chữ "A" nhất → Kết quả: "A"
+    </div>
+    
+    <h3>3.5. Bước 4: Hiển thị kết quả</h3>
+    <ul>
+        <li>Vẽ khung đỏ quanh biển số trên ảnh gốc</li>
+        <li>In ra chuỗi ký tự đã nhận diện được</li>
+        <li>Ghi chữ lên ảnh để người dùng thấy</li>
+    </ul>
+    
+    <h3>3.6. Các file trong Module Nhận diện</h3>
+    <table>
+        <tr>
+            <th>File</th>
+            <th>Chức năng</th>
+        </tr>
+        <tr>
+            <td><code>Main.py</code></td>
+            <td>Chương trình chính, điều khiển toàn bộ quy trình</td>
+        </tr>
+        <tr>
+            <td><code>Preprocess.py</code></td>
+            <td>Tiền xử lý ảnh (grayscale, threshold...)</td>
+        </tr>
+        <tr>
+            <td><code>DetectPlates.py</code></td>
+            <td>Tìm vùng biển số trong ảnh</td>
+        </tr>
+        <tr>
+            <td><code>DetectChars.py</code></td>
+            <td>Nhận diện từng ký tự bằng KNN</td>
+        </tr>
+        <tr>
+            <td><code>PossiblePlate.py</code></td>
+            <td>Lưu thông tin một biển số có thể</td>
+        </tr>
+        <tr>
+            <td><code>PossibleChar.py</code></td>
+            <td>Lưu thông tin một ký tự có thể</td>
+        </tr>
+    </table>
+</div>
+
+<div class="page-break"></div>
+
+<!-- ==================== PHẦN 4 ==================== -->
+<h2>PHẦN 4: DEMO VÀ KẾT QUẢ</h2>
+
+<h3>4.1. Cách chạy chương trình</h3>
+<div class="step-box">
+    <ol>
+        <li>Mở thư mục project</li>
+        <li>Đặt ảnh cần nhận diện vào folder <code>LicPlateImages/</code></li>
+        <li>Chạy lệnh: <code>python Main.py</code></li>
+        <li>Xem kết quả trên màn hình</li>
+    </ol>
+</div>
+
+<h3>4.2. Ví dụ kết quả</h3>
+<div class="example-box">
+    <table style="border: none;">
+        <tr>
+            <td style="border: none; width: 50%; vertical-align: top;">
+                <strong>Input:</strong><br>
+                Ảnh xe có biển số
+            </td>
+            <td style="border: none; width: 50%; vertical-align: top;">
+                <strong>Output:</strong><br>
+                - Ảnh với khung đỏ quanh biển số<br>
+                - Chuỗi: "29A12345"
+            </td>
+        </tr>
+    </table>
+</div>
+
+<h3>4.3. Đánh giá</h3>
+<table>
+    <tr>
+        <th style="background: #27ae60;">✅ Ưu điểm</th>
+        <th style="background: #e74c3c;">❌ Hạn chế</th>
+    </tr>
+    <tr>
+        <td>
+            <ul>
+                <li>Xử lý nhanh (< 1 giây/ảnh)</li>
+                <li>Nhận diện được biển nghiêng</li>
+                <li>Độ chính xác cao với ảnh rõ</li>
+                <li>Không cần Internet</li>
+            </ul>
+        </td>
+        <td>
+            <ul>
+                <li>Cần ảnh chất lượng tốt</li>
+                <li>Khó với biển bị che, mờ</li>
+                <li>Phụ thuộc ánh sáng</li>
+                <li>Chỉ nhận 1 font chữ</li>
+            </ul>
+        </td>
+    </tr>
+</table>
+
+<div class="page-break"></div>
+
+<!-- ==================== PHẦN 5 ==================== -->
+<h2>PHẦN 5: KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN</h2>
+
+<h3>5.1. Kết luận</h3>
+<p>Đồ án đã xây dựng thành công hệ thống nhận diện biển số xe với các tính năng:</p>
+<ul>
+    <li>✅ Tự động phát hiện vùng biển số trong ảnh</li>
+    <li>✅ Nhận diện các ký tự trên biển số</li>
+    <li>✅ Hiển thị kết quả trực quan</li>
+    <li>✅ Xử lý được biển số nghiêng</li>
+</ul>
+
+<h3>5.2. Hướng phát triển</h3>
+<table>
+    <tr>
+        <th>Hướng phát triển</th>
+        <th>Mô tả</th>
+    </tr>
+    <tr>
+        <td><strong>🧠 Deep Learning</strong></td>
+        <td>Sử dụng mạng nơ-ron (CNN, YOLO) để tăng độ chính xác</td>
+    </tr>
+    <tr>
+        <td><strong>🎥 Video Realtime</strong></td>
+        <td>Nhận diện trực tiếp từ camera, không chỉ ảnh tĩnh</td>
+    </tr>
+    <tr>
+        <td><strong>🌐 Nhiều loại biển số</strong></td>
+        <td>Hỗ trợ biển số 1 hàng, 2 hàng, biển nước ngoài</td>
+    </tr>
+    <tr>
+        <td><strong>💻 Giao diện đẹp</strong></td>
+        <td>Xây dựng GUI thân thiện với người dùng</td>
+    </tr>
+    <tr>
+        <td><strong>📱 Ứng dụng mobile</strong></td>
+        <td>Chuyển thành app điện thoại</td>
+    </tr>
+</table>
+
+<h3>5.3. Tài liệu tham khảo</h3>
+<ul>
+    <li>OpenCV Documentation - <a href="https://docs.opencv.org">docs.opencv.org</a></li>
+    <li>Python Documentation - <a href="https://docs.python.org">docs.python.org</a></li>
+    <li>Machine Learning cơ bản - KNN Algorithm</li>
+</ul>
+
+<hr style="margin-top: 50px;">
+
+<h2>📚 PHỤ LỤC: GIẢI THÍCH THUẬT NGỮ</h2>
+
+<table>
+    <tr>
+        <th>Thuật ngữ</th>
+        <th>Giải thích đơn giản</th>
+    </tr>
+    <tr>
+        <td><strong>Pixel</strong></td>
+        <td>Điểm ảnh - đơn vị nhỏ nhất của hình ảnh số</td>
+    </tr>
+    <tr>
+        <td><strong>Grayscale</strong></td>
+        <td>Ảnh xám - chỉ có trắng, đen và các mức xám</td>
+    </tr>
+    <tr>
+        <td><strong>Threshold</strong></td>
+        <td>Ngưỡng hóa - chuyển ảnh thành chỉ có 2 màu đen/trắng</td>
+    </tr>
+    <tr>
+        <td><strong>Contour</strong></td>
+        <td>Đường viền - đường bao quanh một vật thể trong ảnh</td>
+    </tr>
+    <tr>
+        <td><strong>KNN</strong></td>
+        <td>K-Nearest Neighbors - thuật toán tìm k mẫu gần nhất để phân loại</td>
+    </tr>
+    <tr>
+        <td><strong>Training</strong></td>
+        <td>Huấn luyện - quá trình "dạy" máy tính nhận biết</td>
+    </tr>
+    <tr>
+        <td><strong>ASCII</strong></td>
+        <td>Mã số đại diện cho ký tự (A=65, B=66, 0=48...)</td>
+    </tr>
+</table>
+
+<div style="text-align: center; margin-top: 50px; padding: 20px; background: #f8f9fa; border-radius: 10px;">
+    <h3>🎓 CẢM ƠN ĐÃ LẮNG NGHE!</h3>
+    <p><strong>Q&A - Hỏi đáp</strong></p>
+</div>
+
+</body>
+</html>
